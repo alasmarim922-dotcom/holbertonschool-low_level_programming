@@ -1,47 +1,60 @@
-cat << 'EOF' > 3-main.c
 #include <stdlib.h>
 #include <string.h>
-#include <stdio.h>
 #include "lists.h"
 
 /**
-* main - check the code
+* add_node_end - adds a new node at the end of a list_t list
+* @head: double pointer to the head of the list_t list
+* @str: string to be duplicated and stored in the new node
 *
-* Return: Always 0.
+* Return: address of the new element, or NULL if it failed
 */
-int main(void)
+list_t *add_node_end(list_t **head, const char *str)
 {
-	list_t *head;
+list_t *new_node;
+list_t *last;
+char *dup_str;
+unsigned int len = 0;
 
-	head = NULL;
-	add_node_end(&head, "Anne");
-	add_node_end(&head, "Colton");
-	add_node_end(&head, "Corbin");
-	add_node_end(&head, "Daniel");
-	add_node_end(&head, "Danton");
-	add_node_end(&head, "David");
-	add_node_end(&head, "Gary");
-	add_node_end(&head, "Holden");
-	add_node_end(&head, "Ian");
-	add_node_end(&head, "Ian");
-	add_node_end(&head, "Jay");
-	add_node_end(&head, "Jennie");
-	add_node_end(&head, "Jimmy");
-	add_node_end(&head, "Justin");
-	add_node_end(&head, "Kalson");
-	add_node_end(&head, "Kina");
-	add_node_end(&head, "Matthew");
-	add_node_end(&head, "Max");
-	add_node_end(&head, "Michael");
-	add_node_end(&head, "Ntuj");
-	add_node_end(&head, "Philip");
-	add_node_end(&head, "Richard");
-	add_node_end(&head, "Samantha");
-	add_node_end(&head, "Stuart");
-	add_node_end(&head, "Swati");
-	add_node_end(&head, "Timothy");
-	add_node_end(&head, "Victor");
-	add_node_end(&head, "Walton");
-	print_list(head);
-	return (0);
+if (head == NULL)
+return (NULL);
+
+new_node = malloc(sizeof(list_t));
+if (new_node == NULL)
+return (NULL);
+
+if (str != NULL)
+{
+dup_str = strdup(str);
+if (dup_str == NULL)
+{
+free(new_node);
+return (NULL);
+}
+while (str[len] != '\0')
+len++;
+}
+else
+{
+dup_str = NULL;
+len = 0;
+}
+
+new_node->str = dup_str;
+new_node->len = len;
+new_node->next = NULL;
+
+if (*head == NULL)
+{
+*head = new_node;
+return (new_node);
+}
+
+last = *head;
+while (last->next != NULL)
+last = last->next;
+
+last->next = new_node;
+
+return (new_node);
 }
